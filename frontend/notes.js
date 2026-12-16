@@ -36,36 +36,36 @@ async function carregarNotes() {
     contenidor.replaceChildren();
 
     if (dades.length === 0) {
-        contenidor.textContent = "No tens mòduls disponibles.";
-        return;
+      contenidor.textContent = "No tens mòduls disponibles.";
+      return;
     }
 
     const taula = document.createElement("table");
 
-    const capçalera = taula.createTHead().insertRow();
+    const capcalera = taula.createTHead().insertRow();
 
     for (const titol of ["Codi", "Mòdul", "Nota", "Comentari"]) {
-        const cel·la = document.createElement("th");
-        cel·la.textContent = titol;
-        capçalera.appendChild(cel·la);
+      const cella = document.createElement("th");
+      cella.textContent = titol;
+      capcalera.appendChild(cella);
     }
 
     const cos = taula.createTBody();
 
     for (const nota of dades) {
-    const fila = cos.insertRow();
+      const fila = cos.insertRow();
 
-    const valors = [
+      const valors = [
         nota.modulCodi,
         nota.modulNom,
         nota.valor ?? "Sense nota",
         nota.comentari || "Sense comentari"
-    ];
+      ];
 
-    for (const valor of valors) {
-        const cel·la = fila.insertCell();
-        cel·la.textContent = valor;
-    }
+      for (const valor of valors) {
+        const cella = fila.insertCell();
+        cella.textContent = valor;
+      }
     }
 
     contenidor.appendChild(taula);
