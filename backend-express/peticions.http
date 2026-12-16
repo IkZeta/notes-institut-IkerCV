@@ -1,0 +1,68 @@
+### Petició alumnes
+GET http://localhost:3000/alumnes
+
+### Petició alumnes/:id
+GET http://localhost:3000/alumnes/1
+
+### Insertem un alumne
+POST http://localhost:3000/alumnes HTTP/1.1
+content-type: application/json
+
+{
+    "nom": "Ferran",
+    "curs": "DAW"
+}
+
+### Login alumne
+POST http://localhost:3000/api/auth/login HTTP/1.1
+content-type: application/json
+
+{
+    "email": "alumne@escola.test",
+    "password": "1234"
+}
+
+### Login professor
+POST http://localhost:3000/api/auth/login HTTP/1.1
+content-type: application/json
+
+{
+    "email": "laura@escola.test",
+    "password": "1234"
+}
+
+### Usuari autenticat
+GET http://localhost:3000/api/auth/me HTTP/1.1
+Authorization: Bearer {{token}}
+
+### Les meues notes
+GET http://localhost:3000/api/notes/me HTTP/1.1
+Authorization: Bearer {{token}}
+
+### Els meus mòduls
+GET http://localhost:3000/api/moduls HTTP/1.1
+Authorization: Bearer {{token}}
+
+### Alumnes d’un professor
+GET http://localhost:3000/api/notes/me/alumnes HTTP/1.1
+Authorization: Bearer {{token}}
+
+### Notes d’un alumne
+GET http://localhost:3000/api/notes/alumnes/1 HTTP/1.1
+Authorization: Bearer {{token}}
+
+### Puntuar un alumne en un mòdul
+PUT http://localhost:3000/api/notes/alumnes/1/moduls/1 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "valor": 8.5,
+    "comentari": "Molt bon treball"
+}
+
+### Login amb formulari i redirecció
+POST http://localhost:3000/auth/login HTTP/1.1
+content-type: application/x-www-form-urlencoded
+
+email=laura%40escola.test&password=1234
